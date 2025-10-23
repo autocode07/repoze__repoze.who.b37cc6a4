@@ -177,7 +177,7 @@ def parse_ticket(secret, ticket, ip, digest_algo=DEFAULT_DIGEST):
     try:
         timestamp = int(ticket[digest_hexa_size:digest_hexa_size + 8], 16)
     except ValueError as e:
-        raise BadTicket('Timestamp is not a hex integer: %s' % e)
+        raise BadTicket(e % 'Timestamp is not a hex integer: %s')
     try:
         userid, data = ticket[digest_hexa_size + 8:].split('!', 1)
     except ValueError:
